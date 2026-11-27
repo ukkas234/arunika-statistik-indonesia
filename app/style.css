@@ -110,6 +110,14 @@ a:hover { color: var(--pine-deep); }
 .chart .hbar-label { font-size: 12px; }
 .chart .group-label { font-size: 12px; font-weight: 700; fill: var(--pine-deep); }
 .chart .legend { font-size: 12px; font-weight: 600; fill: var(--ink); }
+/* Legenda HTML untuk groupedBars: flexbox, membungkus bila sempit. */
+.grouped-wrap { width: 100%; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 2px 0 12px; }
+.legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.legend-swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+/* Garis kemiskinan: nilai rupiah terpisah dari batang persen. */
+.split-garis { margin: 14px 0 0; font-size: 14px; }
+.split-garis strong { color: var(--pine-deep); font-variant-numeric: tabular-nums; }
 
 /* Split bars */
 .split-bars { display: grid; gap: 16px; }

@@ -26,7 +26,7 @@ function kpiCard(ind, sparkSeries) {
     <p class="kpi-source"></p>`;
   card.querySelector(".kpi-group").textContent = ind.group;
   card.querySelector(".kpi-name").textContent = ind.name;
-  card.querySelector(".kpi-num").textContent = fmtNum(ind.value);
+  card.querySelector(".kpi-num").textContent = fmtNum(ind.value, ind.decimals);
   card.querySelector(".kpi-unit").textContent = ind.unit;
   card.querySelector(".kpi-change").textContent = `${ind.change} · ${ind.changeNote}`;
   card.querySelector(".kpi-blurb").textContent = ind.blurb;
@@ -358,8 +358,18 @@ export function renderSosial(root) {
   root.appendChild(sectionHead("Kemiskinan Maret 2025, dibedah",
     "Angka nasional 8,47% menyembunyikan jurang: desa hampir dua kali kota."));
   const panel = el("section", "panel");
-  panel.appendChild(splitBars(POVERTY_SPLIT, { max: 700000 }));
-  panel.appendChild(sourceLine("Sumber: BPS, Profil Kemiskinan di Indonesia Maret 2025 (Susenas, rilis 25 Juli 2025). Garis kemiskinan dalam rupiah per kapita per bulan — skala batang memakai nilai maksimumnya. September 2025: kemiskinan turun lagi ke 8,25%."));
+  const povertyPct = POVERTY_SPLIT.filter((r) => r.unit === "%");
+  const garis = POVERTY_SPLIT.find((r) => r.unit !== "%");
+  panel.appendChild(splitBars(povertyPct, { max: 15 }));
+  if (garis) {
+    const gl = el("p", "split-garis");
+    const strong = document.createElement("strong");
+    strong.textContent = `Garis kemiskinan: ${fmtNum(garis.value, 0)} ${garis.unit}`;
+    gl.appendChild(strong);
+    gl.appendChild(document.createTextNode(` — ${garis.people}`));
+    panel.appendChild(gl);
+  }
+  panel.appendChild(sourceLine("Sumber: BPS, Profil Kemiskinan di Indonesia Maret 2025 (Susenas, rilis 25 Juli 2025). Garis kemiskinan ditampilkan terpisah karena satuannya rupiah per kapita per bulan, bukan persen. September 2025: kemiskinan turun lagi ke 8,25%."));
   root.appendChild(panel);
 
   root.appendChild(sectionHead("Kemiskinan tertinggi dan terendah antar-provinsi",
@@ -725,7 +735,7 @@ export function renderData(root) {
       const cells = tr.querySelectorAll("td");
       cells[0].textContent = i.name;
       cells[1].textContent = i.group;
-      cells[2].textContent = `${fmtNum(i.value)} ${i.unit}`;
+      cells[2].textContent = `${fmtNum(i.value, i.decimals)} ${i.unit}`;
       cells[3].textContent = String(i.year);
       cells[4].textContent = i.source;
       tbody.appendChild(tr);

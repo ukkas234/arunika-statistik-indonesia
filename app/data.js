@@ -31,6 +31,7 @@ export const INDICATORS = [
     id: "pdb",
     name: "PDB harga berlaku",
     value: 23821.1,
+    decimals: 1,
     unit: "Rp triliun",
     year: 2025,
     change: "+5,11% (yoy)",
@@ -43,6 +44,7 @@ export const INDICATORS = [
     id: "pdb-kapita",
     name: "PDB per kapita",
     value: 83.7,
+    decimals: 1,
     unit: "Rp juta",
     year: 2025,
     change: "US$ 5.083,4",
@@ -280,10 +282,10 @@ export const SERIES = {
     title: "Tingkat kemiskinan (% penduduk)",
     unit: "%",
     source: "BPS, Susenas",
-    note: "September tiap tahun; Maret 2025 dan September 2025 keduanya ditampilkan.",
+    note: "Angka Maret tiap tahun (Susenas Maret); 2025 ditampilkan dua kali — Maret 8,47% dan September 8,25% (BPS, rilis 5 Feb 2026).",
     points: [
       [2010, 13.33], [2015, 11.22], [2019, 9.41], [2020, 9.78], [2021, 10.14],
-      [2022, 9.54], [2023, 9.36], [2024, 9.03], [2025, 8.25],
+      [2022, 9.54], [2023, 9.36], [2024, 9.03], ["Mar 2025", 8.47], ["Sep 2025", 8.25],
     ],
   },
   hdi: {

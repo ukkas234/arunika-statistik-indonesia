@@ -15,14 +15,14 @@ const ROUTES = {
   "/metodologi": { render: renderMetodologi, title: "Metodologi & sumber", label: "Metodologi" },
 };
 
-// Bottom tab bar (mobile) maps to five routes; other routes highlight the
-// closest tab (Penduduk -> Beranda tab is left alone; Banding -> Provinsi).
+// Bottom tab bar (mobile) maps to six routes; other routes highlight the
+// closest tab (Penduduk -> Beranda tab is left alone; Metodologi -> Data).
 const TAB_FOR = {
   "/": "#/",
   "/ekonomi": "#/ekonomi",
   "/sosial": "#/sosial",
   "/provinsi": "#/provinsi",
-  "/banding": "#/provinsi",
+  "/banding": "#/banding",
   "/data": "#/data",
   "/penduduk": "#/",
   "/metodologi": "#/data",

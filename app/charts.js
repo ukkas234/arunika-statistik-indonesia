@@ -12,10 +12,13 @@ function el(tag, attrs = {}, text = null) {
 }
 
 // Angka gaya Indonesia: koma desimal, titik ribuan.
-export function fmtNum(v, decimals = 2) {
+// Tanpa argumen desimal: bilangan bulat → 0 desimal, |v| < 1 → 3 desimal
+// (mis. Gini 0,363), sisanya → 2 desimal (gaya BPS).
+export function fmtNum(v, decimals = null) {
+  const d = decimals ?? (Number.isInteger(v) ? 0 : Math.abs(v) < 1 ? 3 : 2);
   return v.toLocaleString("id-ID", {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
   });
 }
 
@@ -170,16 +173,32 @@ export function hbarChart(rows, opts = {}) {
 
 // Batang berkelompok untuk membandingkan provinsi.
 // groups: [{ label, values: [v1, v2, ...] }], names: nama tiap provinsi.
+// Legenda dirender sebagai HTML flexbox di atas SVG (tidak pernah tumpang-tindih),
+// dan tiap grup metrik memakai max-nya sendiri — metrik beda satuan (juta jiwa,
+// poin IPM, %) tidak lagi berbagi satu skala global.
 export function groupedBars(groups, names, opts = {}) {
   const colors = opts.colors || ["#0b6b5d", "#d97706", "#3b6ea5"];
   const format = opts.format || ((v) => fmtNum(v, 1));
   const width = 640;
   const groupH = 30 + names.length * 24;
-  const height = 46 + groups.length * groupH;
-  const padL = 150, padR = 70, padT = 30, padB = 10;
-  const all = groups.flatMap((g) => g.values);
-  const max = Math.max(...all, 1);
+  const height = 18 + groups.length * groupH;
+  const padL = 150, padR = 70, padT = 8, padB = 10;
   const iw = width - padL - padR;
+  const wrap = document.createElement("div");
+  wrap.className = "grouped-wrap";
+  const legend = document.createElement("div");
+  legend.className = "legend-row";
+  names.forEach((n, i) => {
+    const item = document.createElement("span");
+    item.className = "legend-item";
+    const sw = document.createElement("span");
+    sw.className = "legend-swatch";
+    sw.style.background = colors[i % colors.length];
+    item.appendChild(sw);
+    item.appendChild(document.createTextNode(n));
+    legend.appendChild(item);
+  });
+  wrap.appendChild(legend);
   const svg = el("svg", {
     viewBox: `0 0 ${width} ${height}`,
     role: "img",
@@ -187,23 +206,21 @@ export function groupedBars(groups, names, opts = {}) {
     class: "chart grouped",
   });
   if (opts.title) svg.appendChild(el("title", {}, opts.title));
-  names.forEach((n, i) => {
-    svg.appendChild(el("rect", { x: padL + i * 90, y: 8, width: 12, height: 12, rx: 3, fill: colors[i % colors.length] }));
-    svg.appendChild(el("text", { x: padL + i * 90 + 18, y: 19, class: "axis legend" }, n));
-  });
   groups.forEach((g, gi) => {
     const gy = padT + gi * groupH;
+    const gmax = Math.max(...g.values, 1);
     svg.appendChild(el("text", { x: padL - 10, y: gy + 14, class: "axis group-label", "text-anchor": "end" }, g.label));
     g.values.forEach((v, vi) => {
       const y = gy + 4 + vi * 24;
-      const w = Math.max(2, (v / max) * iw);
+      const w = Math.max(2, (v / gmax) * iw);
       const rect = el("rect", { x: padL, y, width: w, height: 15, rx: 3, class: "bar", fill: colors[vi % colors.length] });
       rect.appendChild(el("title", {}, `${names[vi]} — ${g.label}: ${format(v)}`));
       svg.appendChild(rect);
       svg.appendChild(el("text", { x: padL + w + 8, y: y + 12, class: "bar-label" }, format(v)));
     });
   });
-  return svg;
+  wrap.appendChild(svg);
+  return wrap;
 }
 
 // Batang horizontal "angka besar" untuk bedah demografi.
