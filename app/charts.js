@@ -1,22 +1,26 @@
-// ARUNIKA — charts.js
-// Hand-rolled SVG charts: no library, no network, deterministic output.
-// Every chart is a labelled SVG with a <title> for screen readers.
+// ARUNIKA v2 — charts.js
+// Grafik SVG buatan sendiri: tanpa pustaka, tanpa jaringan, hasil deterministik.
+// Setiap grafik adalah SVG berlabel dengan <title> untuk pembaca layar.
 
 const NS = "http://www.w3.org/2000/svg";
 
 function el(tag, attrs = {}, text = null) {
-  const n = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  if (text !== null) n.textContent = text;
-  return n;
+  const node = document.createElementNS(NS, tag);
+  for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+  if (text !== null) node.textContent = text;
+  return node;
 }
 
-// Format a number the Indonesian way: comma decimals, dot thousands.
+// Angka gaya Indonesia: koma desimal, titik ribuan.
 export function fmtNum(v, decimals = 2) {
   return v.toLocaleString("id-ID", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
+}
+
+export function fmtInt(v) {
+  return v.toLocaleString("id-ID", { maximumFractionDigits: 0 });
 }
 
 function niceTicks(min, max, count = 4) {
@@ -25,14 +29,14 @@ function niceTicks(min, max, count = 4) {
   const mag = 10 ** Math.floor(Math.log10(step));
   const norm = step / mag;
   const nice = norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10;
-  const s = nice * mag;
-  const lo = Math.floor(min / s) * s;
+  const size = nice * mag;
+  const low = Math.floor(min / size) * size;
   const ticks = [];
-  for (let t = lo; t <= max + s * 0.5; t += s) ticks.push(Math.round(t * 100) / 100);
+  for (let t = low; t <= max + size * 0.5; t += size) ticks.push(Math.round(t * 100) / 100);
   return ticks;
 }
 
-// Vertical bar chart. points: [[year, value], ...]. Negative values draw below zero.
+// Grafik batang vertikal. points: [[tahun, nilai], ...]. Nilai negatif ke bawah nol.
 export function barChart(series, opts = {}) {
   const { height = 260, color = "#0b6b5d", negativeColor = "#b3402e", highlightLast = true } = opts;
   const width = 640;
@@ -83,7 +87,7 @@ export function barChart(series, opts = {}) {
   return svg;
 }
 
-// Line chart with dots and value labels.
+// Grafik garis dengan titik dan label nilai.
 export function lineChart(series, opts = {}) {
   const { height = 260, color = "#0b6b5d", area = true } = opts;
   const width = 640;
@@ -111,7 +115,7 @@ export function lineChart(series, opts = {}) {
     svg.appendChild(el("line", { x1: padL, y1: ty, x2: width - padR, y2: ty, class: "grid" }));
     svg.appendChild(el("text", { x: padL - 8, y: ty + 4, class: "axis", "text-anchor": "end" }, fmtNum(t, 0)));
   }
-  const d = series.points.map(([ , v], i) => `${i === 0 ? "M" : "L"}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(" ");
+  const d = series.points.map(([, v], i) => `${i === 0 ? "M" : "L"}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(" ");
   if (area) {
     svg.appendChild(el("path", {
       d: `${d} L${xs(series.points.length - 1).toFixed(1)},${padT + ih} L${xs(0).toFixed(1)},${padT + ih} Z`,
@@ -135,7 +139,74 @@ export function lineChart(series, opts = {}) {
   return svg;
 }
 
-// Horizontal "big number" bars for demographic splits.
+// Batang horizontal untuk peringkat (mis. 10 provinsi terpadat).
+// rows: [{ label, value, note }]. value diformat dengan format(value).
+export function hbarChart(rows, opts = {}) {
+  const { color = "#0b6b5d", format = (v) => fmtNum(v, 1), title = "" } = opts;
+  const width = 640;
+  const rowH = 34;
+  const height = 30 + rows.length * rowH;
+  const padL = 150, padR = 64, padT = 10, padB = 8;
+  const max = Math.max(...rows.map((r) => r.value), 1);
+  const iw = width - padL - padR;
+  const svg = el("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    role: "img",
+    "aria-label": title || "grafik batang horizontal",
+    class: "chart hbar",
+  });
+  if (title) svg.appendChild(el("title", {}, title));
+  rows.forEach((r, i) => {
+    const y = padT + i * rowH;
+    const w = Math.max(2, (r.value / max) * iw);
+    svg.appendChild(el("text", { x: padL - 10, y: y + 15, class: "axis hbar-label", "text-anchor": "end" }, r.label));
+    const rect = el("rect", { x: padL, y: y + 4, width: w, height: 16, rx: 3, class: "bar", fill: i === 0 ? "#d97706" : color });
+    rect.appendChild(el("title", {}, `${r.label}: ${format(r.value)}${r.note ? ` — ${r.note}` : ""}`));
+    svg.appendChild(rect);
+    svg.appendChild(el("text", { x: padL + w + 8, y: y + 17, class: "bar-label" }, format(r.value)));
+  });
+  return svg;
+}
+
+// Batang berkelompok untuk membandingkan provinsi.
+// groups: [{ label, values: [v1, v2, ...] }], names: nama tiap provinsi.
+export function groupedBars(groups, names, opts = {}) {
+  const colors = opts.colors || ["#0b6b5d", "#d97706", "#3b6ea5"];
+  const format = opts.format || ((v) => fmtNum(v, 1));
+  const width = 640;
+  const groupH = 30 + names.length * 24;
+  const height = 46 + groups.length * groupH;
+  const padL = 150, padR = 70, padT = 30, padB = 10;
+  const all = groups.flatMap((g) => g.values);
+  const max = Math.max(...all, 1);
+  const iw = width - padL - padR;
+  const svg = el("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    role: "img",
+    "aria-label": opts.title || "perbandingan antar-provinsi",
+    class: "chart grouped",
+  });
+  if (opts.title) svg.appendChild(el("title", {}, opts.title));
+  names.forEach((n, i) => {
+    svg.appendChild(el("rect", { x: padL + i * 90, y: 8, width: 12, height: 12, rx: 3, fill: colors[i % colors.length] }));
+    svg.appendChild(el("text", { x: padL + i * 90 + 18, y: 19, class: "axis legend" }, n));
+  });
+  groups.forEach((g, gi) => {
+    const gy = padT + gi * groupH;
+    svg.appendChild(el("text", { x: padL - 10, y: gy + 14, class: "axis group-label", "text-anchor": "end" }, g.label));
+    g.values.forEach((v, vi) => {
+      const y = gy + 4 + vi * 24;
+      const w = Math.max(2, (v / max) * iw);
+      const rect = el("rect", { x: padL, y, width: w, height: 15, rx: 3, class: "bar", fill: colors[vi % colors.length] });
+      rect.appendChild(el("title", {}, `${names[vi]} — ${g.label}: ${format(v)}`));
+      svg.appendChild(rect);
+      svg.appendChild(el("text", { x: padL + w + 8, y: y + 12, class: "bar-label" }, format(v)));
+    });
+  });
+  return svg;
+}
+
+// Batang horizontal "angka besar" untuk bedah demografi.
 export function splitBars(rows, opts = {}) {
   const { max = 100, color = "#0b6b5d" } = opts;
   const wrap = document.createElement("div");
@@ -156,7 +227,7 @@ export function splitBars(rows, opts = {}) {
   return wrap;
 }
 
-// Tiny inline sparkline for KPI cards.
+// Sparkline kecil untuk kartu KPI.
 export function sparkline(points, color = "#0b6b5d") {
   const w = 120, h = 36, pad = 3;
   const values = points.map((p) => p[1]);

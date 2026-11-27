@@ -1,17 +1,19 @@
-// ARUNIKA — data layer.
-// Every figure below is a published official figure (BPS unless noted),
-// with its reference year. Nothing here is estimated or invented.
-// Sources are listed in full in SOURCES and on the Metodologi page.
+// ARUNIKA v2 — data layer.
+// Setiap angka di bawah ini adalah angka resmi yang sudah diterbitkan,
+// dengan tahun dan sumbernya. Tidak ada yang ditebak atau diinterpolasi.
+// Dua deret penduduk dipakai di situs ini dan dibedakan dengan jelas:
+// angka nasional memakai BPS (SUPAS 2025), angka per provinsi memakai
+// Dukcapil Kemendagri (data Desember 2024) — lihat Metodologi.
 
 export const META = {
   country: "Indonesia",
   siteName: "ARUNIKA",
   tagline: "Indonesia dalam angka",
-  updated: "26 November 2026",
+  updated: "27 November 2026",
   currency: "IDR",
 };
 
-// Headline indicators shown on the home page and the Data explorer.
+// Indikator utama. value memakai koma desimal Indonesia di tampilan.
 export const INDICATORS = [
   {
     id: "penduduk",
@@ -23,7 +25,7 @@ export const INDICATORS = [
     changeNote: "laju 2020–2025",
     group: "Penduduk",
     source: "BPS, SUPAS 2025",
-    blurb: "Satu dari setiap empat penduduk dunia yang tinggal di Asia Tenggara tinggal di Indonesia.",
+    blurb: "Negara berpenduduk terbesar keempat di dunia — satu dari empat penduduk Asia Tenggara tinggal di Indonesia.",
   },
   {
     id: "pdb",
@@ -35,7 +37,7 @@ export const INDICATORS = [
     changeNote: "pertumbuhan ekonomi 2025",
     group: "Ekonomi",
     source: "BPS, rilis PDB 5 Feb 2026",
-    blurb: "Nilai seluruh barang dan jasa yang dihasilkan Indonesia dalam setahun.",
+    blurb: "Nilai seluruh barang dan jasa yang dihasilkan Indonesia dalam setahun — ekonomi terbesar di Asia Tenggara.",
   },
   {
     id: "pdb-kapita",
@@ -52,26 +54,50 @@ export const INDICATORS = [
   {
     id: "kemiskinan",
     name: "Tingkat kemiskinan",
-    value: 8.47,
+    value: 8.25,
     unit: "% penduduk",
     year: 2025,
-    change: "23,85 juta orang",
-    changeNote: "Maret 2025, terendah sepanjang sejarah",
+    change: "turun dari 8,47%",
+    changeNote: "September 2025, dari Maret 2025",
+    group: "Sosial",
+    source: "BPS, Susenas Sep 2025",
+    blurb: "Terendah sepanjang sejarah — turun dari 9,03% pada Maret 2024.",
+  },
+  {
+    id: "miskin-jumlah",
+    name: "Jumlah penduduk miskin",
+    value: 23.85,
+    unit: "juta orang",
+    year: 2025,
+    change: "8,47% penduduk",
+    changeNote: "Maret 2025",
     group: "Sosial",
     source: "BPS, Susenas Maret 2025",
-    blurb: "Turun dari 9,03% pada Maret 2024 dan 8,57% pada September 2024.",
+    blurb: "Di perkotaan 11,27 juta orang, di perdesaan 12,58 juta orang.",
   },
   {
     id: "tpt",
     name: "Tingkat pengangguran terbuka",
-    value: 4.76,
+    value: 4.74,
     unit: "% angkatan kerja",
     year: 2025,
-    change: "terendah sejak 1998",
-    changeNote: "Februari 2025",
+    change: "dari 4,76% Feb 2025",
+    changeNote: "November 2025",
     group: "Sosial",
-    source: "BPS, Sakernas Feb 2025",
-    blurb: "Turun dari 4,82% pada Februari 2024; 59,40% pekerja berada di sektor informal.",
+    source: "BPS, Sakernas Nov 2025",
+    blurb: "7,35 juta orang menganggur dari 155,27 juta angkatan kerja.",
+  },
+  {
+    id: "angkatan-kerja",
+    name: "Angkatan kerja",
+    value: 155.27,
+    unit: "juta orang",
+    year: 2025,
+    change: "147,91 juta bekerja",
+    changeNote: "November 2025",
+    group: "Sosial",
+    source: "BPS, Sakernas Nov 2025",
+    blurb: "Tujuh dari sepuluh penduduk usia kerja aktif di pasar kerja (TPAK 70,95%).",
   },
   {
     id: "ipm",
@@ -86,6 +112,30 @@ export const INDICATORS = [
     blurb: "Kesehatan, pendidikan, dan standar hidup layak — naik setiap tahun sejak 2020.",
   },
   {
+    id: "gini",
+    name: "Rasio Gini (ketimpangan)",
+    value: 0.363,
+    unit: "poin (0–1)",
+    year: 2025,
+    change: "dari 0,375 Mar 2025",
+    changeNote: "September 2025",
+    group: "Sosial",
+    source: "BPS, Susenas Sep 2025",
+    blurb: "Ketimpangan pengeluaran turun — tertinggi di DKI Jakarta, terendah di Kalimantan Utara.",
+  },
+  {
+    id: "ahh",
+    name: "Umur harapan hidup",
+    value: 74.29,
+    unit: "tahun",
+    year: 2024,
+    change: "komponen IPM",
+    changeNote: "naik dari 74,18 (2023)",
+    group: "Sosial",
+    source: "BPS, IPM 2024",
+    blurb: "Bayi lahir 2024 diperkirakan hidup 74,29 tahun — dimensi kesehatan dari IPM.",
+  },
+  {
     id: "inflasi",
     name: "Inflasi tahunan (yoy)",
     value: 1.57,
@@ -96,6 +146,66 @@ export const INDICATORS = [
     group: "Ekonomi",
     source: "BPS, Berita Resmi Statistik",
     blurb: "Kenaikan harga-harga setahun penuh — di bawah sasaran Bank Indonesia.",
+  },
+  {
+    id: "ekspor",
+    name: "Ekspor barang",
+    value: 264.7,
+    unit: "US$ miliar",
+    year: 2024,
+    change: "+2,29% dari 2023",
+    changeNote: "nonmigas US$ 248,83 miliar",
+    group: "Ekonomi",
+    source: "BPS / Kemendag, 2024",
+    blurb: "Tujuan utama: Tiongkok, Amerika Serikat, dan Jepang — 44,21% ekspor nonmigas.",
+  },
+  {
+    id: "impor",
+    name: "Impor barang",
+    value: 233.66,
+    unit: "US$ miliar",
+    year: 2024,
+    change: "+5,31% dari 2023",
+    changeNote: "nonmigas US$ 197,38 miliar",
+    group: "Ekonomi",
+    source: "BPS / Kemendag, 2024",
+    blurb: "Didominasi bahan baku dan penolong untuk industri — bukan barang konsumsi.",
+  },
+  {
+    id: "surplus",
+    name: "Surplus perdagangan",
+    value: 31.04,
+    unit: "US$ miliar",
+    year: 2024,
+    change: "surplus 56 bulan beruntun",
+    changeNote: "sejak Mei 2020",
+    group: "Ekonomi",
+    source: "BPS / Bank Indonesia",
+    blurb: "Surplus dagang terpanjang dalam sejarah — penyumbang terbesar: Amerika Serikat dan India.",
+  },
+  {
+    id: "padi",
+    name: "Produksi padi",
+    value: 60.21,
+    unit: "juta ton GKG",
+    year: 2025,
+    change: "+13,3% dari 2024",
+    changeNote: "2024: 53,14 juta ton",
+    group: "Ekonomi",
+    source: "BPS, 2025",
+    blurb: "Panen tertinggi sepanjang sejarah — luas panen 11,32 juta hektare.",
+  },
+  {
+    id: "wisman",
+    name: "Kunjungan wisatawan mancanegara",
+    value: 13.9,
+    unit: "juta kunjungan",
+    year: 2024,
+    change: "+19,05% dari 2023",
+    changeNote: "2023: 11,68 juta",
+    group: "Ekonomi",
+    source: "BPS, 2024",
+    blurb: "Pulih dari 1,56 juta pada 2021 — Bali tetap pintu masuk utama.",
   },
   {
     id: "tfr",
@@ -109,9 +219,45 @@ export const INDICATORS = [
     source: "BPS, SUPAS 2025",
     blurb: "Keluarga Indonesia kini rata-rata punya dua anak — perlambatan alami sudah dekat.",
   },
+  {
+    id: "luas",
+    name: "Luas wilayah",
+    value: 1.89,
+    unit: "juta km²",
+    year: 2024,
+    change: "1.890.180 km²",
+    changeNote: "darat, hitungan BIG",
+    group: "Penduduk",
+    source: "BIG / Kemendagri, 2024",
+    blurb: "Negara kepulauan terbesar di dunia — Kalimantan Tengah provinsi terluas (153.430 km²).",
+  },
+  {
+    id: "pulau",
+    name: "Jumlah pulau",
+    value: 17380,
+    unit: "pulau",
+    year: 2024,
+    change: "termasuk 6 pulau besar",
+    changeNote: "Gazeter RI, BIG 2024",
+    group: "Penduduk",
+    source: "BIG, Gazeter RI 2024",
+    blurb: "Papua Barat Daya sendiri punya 3.082 pulau; Kepulauan Riau 2.028 pulau.",
+  },
+  {
+    id: "kepadatan",
+    name: "Kepadatan penduduk",
+    value: 150,
+    unit: "jiwa/km²",
+    year: 2025,
+    change: "DKI: ~16.700 jiwa/km²",
+    changeNote: "dihitung dari SUPAS 2025 & BIG",
+    group: "Penduduk",
+    source: "Dihitung dari BPS & BIG",
+    blurb: "Rata-rata nasional menyembunyikan jurang: Jakarta 111 kali lebih padat dari Papua Selatan.",
+  },
 ];
 
-// Annual series. Values are the published BPS figures for the stated year.
+// Deret waktu tahunan — angka resmi BPS untuk tahun yang tertulis.
 export const SERIES = {
   growth: {
     title: "Pertumbuhan ekonomi (PDB, % yoy)",
@@ -134,10 +280,10 @@ export const SERIES = {
     title: "Tingkat kemiskinan (% penduduk)",
     unit: "%",
     source: "BPS, Susenas",
-    note: "September tiap tahun, kecuali Maret 2025.",
+    note: "September tiap tahun; Maret 2025 dan September 2025 keduanya ditampilkan.",
     points: [
       [2010, 13.33], [2015, 11.22], [2019, 9.41], [2020, 9.78], [2021, 10.14],
-      [2022, 9.54], [2023, 9.36], [2024, 9.03], [2025, 8.47],
+      [2022, 9.54], [2023, 9.36], [2024, 9.03], [2025, 8.25],
     ],
   },
   hdi: {
@@ -150,9 +296,23 @@ export const SERIES = {
       [2023, 74.39], [2024, 75.02], [2025, 75.9],
     ],
   },
+  exports: {
+    title: "Ekspor barang (US$ miliar)",
+    unit: "US$ miliar",
+    source: "BPS / Kemendag",
+    note: "2022: rekor US$ 291,90 miliar, didorong harga komoditas.",
+    points: [[2020, 163.19], [2021, 231.61], [2022, 291.9], [2023, 258.82], [2024, 264.7]],
+  },
+  tourists: {
+    title: "Kunjungan wisatawan mancanegara (juta)",
+    unit: "juta",
+    source: "BPS",
+    note: "2021: titik terendah pandemi (1,56 juta). 2024 hampir kembali ke level 2019.",
+    points: [[2020, 4.05], [2021, 1.56], [2022, 5.89], [2023, 11.68], [2024, 13.9]],
+  },
 };
 
-// Demographic structure from SUPAS 2025.
+// Struktur demografi dari SUPAS 2025.
 export const DEMOGRAPHICS = [
   { label: "Tinggal di Pulau Jawa", value: 56, unit: "% penduduk", note: "lebih dari separuh penduduk di satu pulau" },
   { label: "Generasi Z (terbesar)", value: 24.93, unit: "% penduduk", note: "kohor terbesar, disusul Milenial" },
@@ -162,7 +322,7 @@ export const DEMOGRAPHICS = [
   { label: "Migrasi neto DKI Jakarta", value: -5.4, unit: "%", note: "angka negatif terbesar — arus keluar dari ibu kota" },
 ];
 
-// Poverty split, March 2025 (Susenas).
+// Kemiskinan Maret 2025 (Susenas) — bedah nasional.
 export const POVERTY_SPLIT = [
   { label: "Perkotaan", value: 6.73, unit: "%", people: "11,27 juta orang" },
   { label: "Perdesaan", value: 11.03, unit: "%", people: "12,58 juta orang" },
@@ -170,7 +330,52 @@ export const POVERTY_SPLIT = [
   { label: "Garis kemiskinan", value: 609160, unit: "Rp/kapita/bulan", people: "naik 2,34% dari Sep 2024" },
 ];
 
-// Full source register — every figure on this site traces to one of these.
+// 38 provinsi. pop = jiwa (Dukcapil Kemendagri, data Desember 2024,
+// Kepmendagri 300.2.2-2430/2025). area = km² (BIG, 2024). ipm = IPM 2025
+// (BPS, rilis 5 Nov 2025). poor = tingkat kemiskinan Maret 2025, %
+// (BPS, Susenas Maret 2025, BRS 25 Juli 2025).
+export const PROVINCES = [
+  { name: "Aceh", code: "11", island: "Sumatera", capital: "Banda Aceh", pop: 5623479, area: 56835.019, ipm: 76.23, poor: 12.33 },
+  { name: "Sumatera Utara", code: "12", island: "Sumatera", capital: "Medan", pop: 15640905, area: 72437.755, ipm: 76.47, poor: 7.36 },
+  { name: "Sumatera Barat", code: "13", island: "Sumatera", capital: "Padang", pop: 5820359, area: 42107.674, ipm: 77.27, poor: 5.35 },
+  { name: "Riau", code: "14", island: "Sumatera", capital: "Pekanbaru", pop: 7099297, area: 89900.78, ipm: 76.31, poor: 6.16 },
+  { name: "Jambi", code: "15", island: "Sumatera", capital: "Jambi", pop: 3834439, area: 49023.037, ipm: 75.13, poor: 7.19 },
+  { name: "Sumatera Selatan", code: "16", island: "Sumatera", capital: "Palembang", pop: 9064690, area: 86771.918, ipm: 74.76, poor: 10.15 },
+  { name: "Bengkulu", code: "17", island: "Sumatera", capital: "Bengkulu", pop: 2127957, area: 20122.21, ipm: 75.68, poor: 12.08 },
+  { name: "Lampung", code: "18", island: "Sumatera", capital: "Bandar Lampung", pop: 9144263, area: 33570.758, ipm: 73.98, poor: 10.0 },
+  { name: "Kep. Bangka Belitung", code: "19", island: "Sumatera", capital: "Pangkalpinang", pop: 1549562, area: 16670.225, ipm: 75.26, poor: 5.0 },
+  { name: "Kepulauan Riau", code: "21", island: "Sumatera", capital: "Tanjungpinang", pop: 2271890, area: 8170.375, ipm: 80.53, poor: 4.44 },
+  { name: "DKI Jakarta", code: "31", island: "Jawa", capital: "Jakarta", pop: 11038216, area: 661.53, ipm: 85.05, poor: 4.28 },
+  { name: "Jawa Barat", code: "32", island: "Jawa", capital: "Bandung", pop: 51316378, area: 37053.331, ipm: 75.9, poor: 7.02 },
+  { name: "Jawa Tengah", code: "33", island: "Jawa", capital: "Semarang", pop: 38430645, area: 34347.428, ipm: 74.77, poor: 9.48 },
+  { name: "DI Yogyakarta", code: "34", island: "Jawa", capital: "Yogyakarta", pop: 3743365, area: 3170.363, ipm: 82.48, poor: 10.23 },
+  { name: "Jawa Timur", code: "35", island: "Jawa", capital: "Surabaya", pop: 41919906, area: 48055.876, ipm: 76.13, poor: 9.5 },
+  { name: "Banten", code: "36", island: "Jawa", capital: "Serang", pop: 12881374, area: 9355.763, ipm: 77.25, poor: 5.63 },
+  { name: "Bali", code: "51", island: "Bali–Nusa Tenggara", capital: "Denpasar", pop: 4375263, area: 5582.827, ipm: 79.37, poor: 3.72 },
+  { name: "Nusa Tenggara Barat", code: "52", island: "Bali–Nusa Tenggara", capital: "Mataram", pop: 5751295, area: 19631.991, ipm: 73.97, poor: 11.78 },
+  { name: "Nusa Tenggara Timur", code: "53", island: "Bali–Nusa Tenggara", capital: "Kupang", pop: 5700772, area: 46378.105, ipm: 69.89, poor: 18.6 },
+  { name: "Kalimantan Barat", code: "61", island: "Kalimantan", capital: "Pontianak", pop: 5646268, area: 147018.063, ipm: 72.09, poor: 6.16 },
+  { name: "Kalimantan Tengah", code: "62", island: "Kalimantan", capital: "Palangka Raya", pop: 2825290, area: 153430.363, ipm: 74.86, poor: 5.19 },
+  { name: "Kalimantan Selatan", code: "63", island: "Kalimantan", capital: "Banjarmasin", pop: 4305281, area: 37125.426, ipm: 76.1, poor: 3.84 },
+  { name: "Kalimantan Timur", code: "64", island: "Kalimantan", capital: "Samarinda", pop: 4123303, area: 126951.758, ipm: 79.39, poor: 5.17 },
+  { name: "Kalimantan Utara", code: "65", island: "Kalimantan", capital: "Tanjung Selor", pop: 770627, area: 69900.886, ipm: 74.04, poor: 5.54 },
+  { name: "Sulawesi Utara", code: "71", island: "Sulawesi", capital: "Manado", pop: 2645291, area: 14488.429, ipm: 76.32, poor: 6.71 },
+  { name: "Sulawesi Tengah", code: "72", island: "Sulawesi", capital: "Palu", pop: 3219494, area: 61496.983, ipm: 72.82, poor: 10.92 },
+  { name: "Sulawesi Selatan", code: "73", island: "Sulawesi", capital: "Makassar", pop: 9528276, area: 45323.975, ipm: 75.92, poor: 7.6 },
+  { name: "Sulawesi Tenggara", code: "74", island: "Sulawesi", capital: "Kendari", pop: 2824589, area: 36139.303, ipm: 74.25, poor: 10.54 },
+  { name: "Gorontalo", code: "75", island: "Sulawesi", capital: "Gorontalo", pop: 1250960, area: 12024.982, ipm: 72.62, poor: 13.24 },
+  { name: "Sulawesi Barat", code: "76", island: "Sulawesi", capital: "Mamuju", pop: 1466741, area: 16590.667, ipm: 71.16, poor: 10.41 },
+  { name: "Maluku", code: "81", island: "Maluku–Papua", capital: "Ambon", pop: 1935586, area: 46133.832, ipm: 74.09, poor: 15.38 },
+  { name: "Maluku Utara", code: "82", island: "Maluku–Papua", capital: "Sofifi", pop: 1394231, area: 31465.977, ipm: 72.52, poor: 5.81 },
+  { name: "Papua", code: "91", island: "Maluku–Papua", capital: "Jayapura", pop: 1102360, area: 81383.315, ipm: 74.69, poor: 19.16 },
+  { name: "Papua Barat", code: "92", island: "Maluku–Papua", capital: "Manokwari", pop: 576255, area: 60308.59, ipm: 68.48, poor: 20.66 },
+  { name: "Papua Selatan", code: "93", island: "Maluku–Papua", capital: "Merauke", pop: 562220, area: 117858.969, ipm: 69.54, poor: 19.71 },
+  { name: "Papua Tengah", code: "94", island: "Maluku–Papua", capital: "Nabire", pop: 1369112, area: 61079.587, ipm: 60.64, poor: 28.9 },
+  { name: "Papua Pegunungan", code: "95", island: "Maluku–Papua", capital: "Wamena", pop: 1470518, area: 52508.656, ipm: 54.91, poor: 30.03 },
+  { name: "Papua Barat Daya", code: "96", island: "Maluku–Papua", capital: "Sorong", pop: 623186, area: 39103.058, ipm: 70.55, poor: 17.95 },
+];
+
+// Daftar sumber — setiap angka di situs ini merujuk ke salah satunya.
 export const SOURCES = [
   {
     publisher: "Badan Pusat Statistik (BPS)",
@@ -194,7 +399,19 @@ export const SOURCES = [
     publisher: "Badan Pusat Statistik (BPS)",
     title: "Profil Kemiskinan di Indonesia, Maret 2025",
     ref: "Rilis 25 Juli 2025 (Susenas Maret 2025)",
-    covers: "Kemiskinan 8,47% (23,85 juta); kota 6,73%, desa 11,03%; garis kemiskinan Rp609.160; ekstrem 0,85%",
+    covers: "Kemiskinan 8,47% (23,85 juta); kota 6,73%, desa 11,03%; garis kemiskinan Rp609.160; ekstrem 0,85%; kemiskinan per provinsi Maret 2025",
+  },
+  {
+    publisher: "Badan Pusat Statistik (BPS)",
+    title: "Profil Kemiskinan di Indonesia, September 2025",
+    ref: "Rilis 5 Februari 2026 (Susenas September 2025)",
+    covers: "Kemiskinan September 2025 8,25%; Gini September 2025 0,363",
+  },
+  {
+    publisher: "Badan Pusat Statistik (BPS)",
+    title: "Keadaan Ketenagakerjaan Indonesia, November 2025",
+    ref: "Rilis 5 Februari 2026 (Sakernas, triwulanan pertama)",
+    covers: "TPT 4,74%; angkatan kerja 155,27 juta; bekerja 147,91 juta; pengangguran 7,35 juta; TPAK 70,95%",
   },
   {
     publisher: "Badan Pusat Statistik (BPS)",
@@ -205,14 +422,50 @@ export const SOURCES = [
   {
     publisher: "Badan Pusat Statistik (BPS)",
     title: "Indeks Pembangunan Manusia (IPM) Indonesia",
-    ref: "BRS 15 Nov 2024 (IPM 2024: 75,02) dan rilis IPM 2025 (75,90)",
-    covers: "IPM 2020–2025",
+    ref: "Rilis 5 November 2025 (IPM 2025: 75,90); BRS 15 Nov 2024 (IPM 2024: 75,02)",
+    covers: "IPM nasional 2020–2025; IPM 38 provinsi 2025; umur harapan hidup 2024: 74,29 tahun",
+  },
+  {
+    publisher: "Badan Pusat Statistik (BPS)",
+    title: "Tingkat Ketimpangan Pengeluaran Penduduk, Maret 2025",
+    ref: "Rilis 25 Juli 2025 (Susenas Maret 2025)",
+    covers: "Gini Maret 2025 0,375 (dari 0,381 pada September 2024)",
   },
   {
     publisher: "Badan Pusat Statistik (BPS)",
     title: "Berita Resmi Statistik: Inflasi",
     ref: "Desember 2024 dan Mei 2025",
     covers: "Inflasi yoy Des 2024 1,57%; Mei 2025 1,60%",
+  },
+  {
+    publisher: "Badan Pusat Statistik (BPS) / Kemendag",
+    title: "Perkembangan Ekspor dan Impor Indonesia 2024",
+    ref: "BPS, diolah PDSI Kemendag; rilis Bank Indonesia 15 Jan 2025",
+    covers: "Ekspor 2024 US$ 264,70 miliar; impor US$ 233,66 miliar; surplus US$ 31,04 miliar; deret ekspor 2020–2024",
+  },
+  {
+    publisher: "Badan Pusat Statistik (BPS)",
+    title: "Kunjungan Wisatawan Mancanegara 2024",
+    ref: "Rilis BPS 2025",
+    covers: "Wisman 2024 13,90 juta kunjungan; deret 2020–2024",
+  },
+  {
+    publisher: "Badan Pusat Statistik (BPS)",
+    title: "Produksi Padi 2025",
+    ref: "BPS, 2025",
+    covers: "Produksi padi 2025 60,21 juta ton GKG; 2024 53,14 juta ton; luas panen 11,32 juta ha",
+  },
+  {
+    publisher: "Ditjen Dukcapil Kemendagri",
+    title: "Data Kependudukan Semester II Desember 2024",
+    ref: "Kepmendagri No. 300.2.2-2430 Tahun 2025",
+    covers: "Jumlah penduduk 38 provinsi (total 284.973.643 jiwa); ibu kota dan kode wilayah",
+  },
+  {
+    publisher: "Badan Informasi Geospasial (BIG)",
+    title: "Penghitungan Luas Wilayah & Gazeter RI 2024",
+    ref: "Surat Deputi BIG B-16.10/DIGD-BIG/IGD.04.04/12/2024",
+    covers: "Luas wilayah 1.890.179,784 km²; luas per provinsi; 17.380 pulau",
   },
   {
     publisher: "Badan Pusat Statistik (BPS)",
@@ -222,12 +475,12 @@ export const SOURCES = [
   },
 ];
 
-// Latest releases feed on the home page.
+// Rilis terbaru di beranda.
 export const RELEASES = [
   { date: "5 Feb 2026", title: "Ekonomi 2025 tumbuh 5,11%; PDB Rp23.821,1 triliun", tag: "Ekonomi" },
-  { date: "Nov 2026", title: "IPM 2025 mencapai 75,90 — naik 0,88 poin", tag: "Sosial" },
+  { date: "5 Feb 2026", title: "Pengangguran Nov 2025: 4,74%; kemiskinan Sep 2025: 8,25%", tag: "Sosial" },
+  { date: "5 Nov 2025", title: "IPM 2025 mencapai 75,90 — DKI Jakarta tertinggi (85,05)", tag: "Sosial" },
   { date: "5 Mei 2026", title: "SUPAS 2025: penduduk 284,67 juta jiwa", tag: "Penduduk" },
   { date: "25 Jul 2025", title: "Kemiskinan Maret 2025: 8,47%, terendah sepanjang sejarah", tag: "Sosial" },
-  { date: "5 Mei 2025", title: "Pengangguran Februari 2025: 4,76%, terendah sejak 1998", tag: "Sosial" },
   { date: "5 Feb 2025", title: "Ekonomi 2024 tumbuh 5,03%; PDB per kapita US$ 4.960,3", tag: "Ekonomi" },
 ];
